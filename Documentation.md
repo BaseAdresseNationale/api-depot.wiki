@@ -1,7 +1,4 @@
-# API de dépôt d'une Base Adresse Locale
-
-
-## Contexte
+# Contexte
 
 Un *Base Adresse Locale* est un **fichier structuré** contenant **toutes les adresses** d'un territoire.
 
@@ -21,7 +18,7 @@ Techniquement, l'alimentation de la Base Adresse Nationale avec une Base Adresse
 
 Le présent document explicite les modalités de fonctionnement de cette deuxième approche.
 
-## Intérêt d'une API "push" spécialisée
+# Intérêt d'une API "push" spécialisée
 
 L'approche "pull" historique, qui correspond au référencement ou au dépot d'un fichier sur data.gouv.fr, fonctionne, et est très simple à mettre en oeuvre. Elle a néanmoins plusieurs inconvénients :
 - elle encourage une organisation pyramidale qui dé-responsabilise les communes ;
@@ -42,7 +39,7 @@ Si le dépôt est organisé, la commune reste bien gestionnaire de ses adresses.
 
 Par ailleurs, il sera toujours possible de fonctionner en mode "pull".
 
-## Concepts généraux
+# Concepts généraux
 
 Une **Base Adresse Locale Communale (BALC)** est un fichier contenant toutes les adresses d'une **unique commune**, structuré au format *Base Adresse Locale (BAL)* 1.2.
 
@@ -50,7 +47,7 @@ Un **client de l'API** est un dispositif logiciel ayant vocation à déposer une
 
 Un **périmètre d'intervention** est une liste de communes sur lequel un **client de l'API** est habilité à intervenir. Il pourra éventuellement être exprimé sous forme de liste d'EPCI ou de départements.
 
-## Habilitation
+# Habilitation
 
 Chaque **client de l'API** peut demander une habilitation à déposer des BALC sur un périmètre donné.
 
@@ -61,15 +58,15 @@ Il devra notamment justifier d'un commanditaire responsable et de la mise en pla
 Une charte de bonne conduite est à l'étude, et son non-respect pourra mener à une suspension temporaire de l'habilitation.
 Des garanties en terme de sécurité pourront être exigées à l'avenir.
 
-## Labellisation et visibilité
+# Labellisation et visibilité
 
 Une solution logicielle techniquement raccordée à cette API, qui respecte les chartes et référentiels en vigueur pourra bénéficier d'une labellisation et l'utiliser comme argument de vente.
 
 La solution pourra par ailleurs être référencée sur le site adresse.data.gouv.fr dans une rubrique dédiée.
 
-## Documentation technique
+# Documentation technique
 
-### Principe général
+## Principe général
 
 La mise à jour des adresses d'une commune est réalisée par le dépôt d'une nouvelle **BALC** qui écrase l'ancienne. Dans l'API, cette opération est appelée `revision`.
 
@@ -87,7 +84,7 @@ Lorsqu'une `revision` est effectivement prise en compte, toutes les `revisions` 
 
 Une `revision` en attente depuis plus de 24h est supprimée et purgée.
 
-### Authentification
+## Authentification
 
 Les opérations de dépôt proposées cette API sont protégées et nécessitent une authentification et une traçabilité maximale.
 
@@ -95,7 +92,7 @@ Puisque l'authentification de l'utilisateur est déléguée au **client de l'API
 
 Chaque **client de l'API** dispose d'un jeton permanent, qui pourra être renouvelé à la demande. Il doit être conservé de façon sécurisée.
 
-### Étape 1 : création d'une `revision`
+## Étape 1 : création d'une `revision`
 
 Lors de la création d'une `revision`, le contexte utilisateur doit être renseigné. Il est composé de 3 champs optionnels (nom de la personne `nomComplet` qui effectue le dépôt, nom de l'organisation `organisation`, champs libre clé/valeur `extras`).
 
@@ -156,7 +153,7 @@ Content-Type: application/json
 }
 ```
 
-### Étape 2 : téléversement du fichier BAL
+## Étape 2 : téléversement du fichier BAL
 
 Requête :
 
@@ -192,7 +189,7 @@ Content-Type: application/json
 }
 ```
 
-### Étape 3 : validation
+## Étape 3 : validation
 
 Une fois le fichier soumis, il faut indiquer à l'API que tout est prêt. Cela déclenche alors la validation des données.
 
@@ -256,7 +253,7 @@ Content-Type: application/json
 
 Si les données soumises ne sont pas valides, la valeur `ready` reste à `false` et `validation.valid` est `false`.
 
-### Étape 4 : publication de la nouvelle BAL
+## Étape 4 : publication de la nouvelle BAL
 
 Lorsque qu'une `revision` est publiable (`ready: false`), elle peut être publiée.
 
@@ -304,35 +301,35 @@ Content-Type: application/json
 }
 ```
 
-### Routes en accès libre
+## Routes en accès libre
 
-#### Lister les révisions publiées d'une commune donnée
+### Lister les révisions publiées d'une commune donnée
 
 ```
 GET /communes/27115/revisions
 ```
 
-#### Accéder à une révision donnée
+### Accéder à une révision donnée
 
 ```
 GET /revisions/507f191e810c19729de860ea
 ```
 
-#### Accéder à la révision courante d'une commune donnée
+### Accéder à la révision courante d'une commune donnée
 
 ```
 GET /communes/27115/current-revision
 ```
 
-#### Télécharger le fichier BAL d'une révision courante
+### Télécharger le fichier BAL d'une révision courante
 
 ```
 GET /communes/27115/current-revision/files/bal/download
 ```
 
-### En-têtes pour l'envoi d'une BALC
+## En-têtes pour l'envoi d'une BALC
 
-#### Contrôle d'intégrité
+### Contrôle d'intégrité
 
 Pour vérifier l'intégrité du fichier soumis, au moins un en-tête de contrôle doit être fourni.
 
