@@ -255,7 +255,7 @@ Si les données soumises ne sont pas valides, la valeur `ready` reste à `false`
 
 ## Étape 4 : publication de la nouvelle BAL
 
-Lorsque qu'une `revision` est publiable (`ready: false`), elle peut être publiée.
+Lorsque qu'une `revision` est publiable (`ready: true`), elle peut être publiée.
 
 Requête :
 
