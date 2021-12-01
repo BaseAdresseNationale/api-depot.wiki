@@ -41,7 +41,7 @@ Par ailleurs, il sera toujours possible de fonctionner en mode "pull".
 
 # Concepts généraux
 
-Une **Base Adresse Locale Communale (BALC)** est un fichier contenant toutes les adresses d'une **unique commune**, structuré au format *Base Adresse Locale (BAL)* 1.2.
+Une **Base Adresse Locale Communale (BALC)** est un fichier contenant toutes les adresses d'une **unique commune**, structuré au format *Base Adresse Locale (BAL)* (1.2 ou 1.3).
 
 Un **client de l'API** est un dispositif logiciel ayant vocation à déposer une nouvelle version de Base Adresse Locale Communale (BALC).
 
@@ -74,7 +74,7 @@ Chaque commune dispose de 0 ou plusieurs `revisions` qui ont été publiées par
 
 La création d'une `revision` suit le processus suivant :
 - Étape 1 : création de la `revision` avec contexte d'authentification
-- Étape 2 : téléversement du fichier au format BAL 1.2
+- Étape 2 : téléversement du fichier au format BAL 1.2 ou 1.3
 - Étape 3 : validation
 - Étape 4 : soumission finale de la `revision` et prise en compte effective de la **BALC**
 
