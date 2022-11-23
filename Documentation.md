@@ -167,7 +167,7 @@ Content-Length: 2133 # Optionnel mais recommandé
 Content-MD5: 1234567890abcdedf1234567890abcdedf # Optionnel mais recommandé
 
 # Body
-@@@ fichier BALC @@@
+@@@ fichier BALC @@@ # Taille max : 50mb
 ```
 
 Réponse :
