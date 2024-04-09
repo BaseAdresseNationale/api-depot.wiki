@@ -340,3 +340,8 @@ Pour vérifier l'intégrité du fichier soumis, au moins un en-tête de contrôl
 | `X-Rows-Count` |`510` | Nombre de lignes de données du fichier CSV soumis                                     |
 
 NB : Si le fichier est fourni compressé (en-tête `Content-Encoding` présent) les éventuels en-têtes `Content-Length` et `Content-MD5` devront correspondre au fichier compressé et non au fichier brut. Dans ce cas il est recommandé de fournir aussi l'en-tête `X-Rows-Count`.
+
+# Documentation spécifique à un ETL
+
+## Paramétrage de l'API BAL pour FME
+L'Agglomération de la Région de Compiègne met à disposition une documentation complète sur le paramétrage de l'API BAL pour FME : https://github.com/sigagglocompiegne/rva/blob/master/api/doc_api_balc_fme.md
