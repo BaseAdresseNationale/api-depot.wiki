@@ -344,6 +344,6 @@ NB : Si le fichier est fourni compressé (en-tête `Content-Encoding` présent) 
 # Documentation spécifique à un ETL
 
 ## Paramétrage de l'API BAL pour FME
-L'Agglomération de la Région de Compiègne met à disposition une [documentation complète sur le paramétrage de l'API BAL pour FME] (https://github.com/sigagglocompiegne/rva/blob/master/api/doc_api_balc_fme.md)
+* L'Agglomération de la Région de Compiègne met à disposition une [documentation complète sur le paramétrage de l'API BAL pour FME] (https://github.com/sigagglocompiegne/rva/blob/master/api/doc_api_balc_fme.md)
 
-Le département du calvados a également publié un tutoriel pour [déposer une BAL via l’API BAN avec FME](https://sig14.github.io/adressage/IV_depot_bal/)
+* Le département du calvados a également publié un tutoriel pour [déposer une BAL via l’API BAN avec FME](https://sig14.github.io/adressage/IV_depot_bal/)
