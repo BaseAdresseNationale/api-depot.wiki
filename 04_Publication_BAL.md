@@ -17,14 +17,14 @@ Le jeton doit être passé à l'API via l'en-tête HTTP `Authorization`.
 >`Authorization: Bearer f66gdjfehfv66DBD`
 
 
-# Étape 1 : création de la revision avec contexte d'authentification
-Lors de la création d'une revision, vous aurez besoin : 
-- du token (jeton) 
-- du codeCommune 
+# Étape 1 : création de la `revision` avec contexte d'authentification
+Lors de la création d'une `revision`, vous aurez besoin : 
+- du `token` (jeton) 
+- du `codeCommune` 
 - le contexte utilisateur doit être renseigné. Il est composé de 3 champs optionnels (mais fortement recommandés) : 
-  - Nom de la personne nomComplet qui effectue le dépôt.
-  - Nom de l'organisation organisation
-  - Champs libre clé/valeur extras : peut-être utilisé pour stocker des identifiants internes au client, des données additionnelles   - actuellement non supportées par l'API, mais jugées utiles par l'éditeur. Attention ces champs sont publiques.
+  - Nom de la personne `nomComplet` qui effectue le dépôt.
+  - Nom de l'organisation `organisation`
+  - Champs libre clé/valeur `extras` : peut-être utilisé pour stocker des identifiants internes au client, des données additionnelles   - actuellement non supportées par l'API, mais jugées utiles par l'éditeur. Attention ces champs sont publiques.
 
 Requète :
 ```
@@ -44,5 +44,77 @@ Content-Type: application/json
       "internal_id": "9990"
     }                                            --> Optionnel
   }
+}
+```
+
+Réponse :
+
+```
+# Header
+Content-Type: application/json
+
+# Body
+{
+  "id": "507f191e810c19729de860ea"               --> revisionId pour l'étape 2,3 et 4
+  "codeCommune": "27115",
+  "context": {
+    "nomComplet": "Alice Bob"
+    "organisation": "Mairie de Breux-sur-Avre",
+    "extras": {
+      "internal_id": "9990"
+    }
+  },
+  "validation": {},
+  "client": {
+    "name": "Éditeur d’adresses",
+    "email": "support@editeur-adresses.fr"
+  },
+  "status": "pending",
+  "isReady": false,
+  "createdAt": "2020-01-01T00:00:00Z",
+  "updatedAt": "2020-01-01T00:00:00Z",
+  "publishedAt": null
+}
+```
+
+# Étape 2 : téléversement du fichier au format BAL 1.3 ou 1.4
+
+- Pour le téléversement, vous aurez besoin : du `token`, de la `revisionId` et du fichier BAL.
+- En option : le `Content-Length` du fichier et sa signature `MD5`
+
+Requète:
+
+```
+
+PUT /revisions/507f191e810c19729de860ea/files/bal --> Obligatoire
+​
+# Header
+Authorization: Token xxxxxxxxxxxxxxxxx            --> Obligatoire
+Content-Type: text/csv
+Content-Length: 2133                              --> Optionnel mais recommandé
+Content-MD5: 1234567890abcdedf1234567890abcdedf   --> Optionnel mais recommandé
+​
+# Body (Binary)
+@@@ fichier BALC @@@                              --> Obligatoire, taille max 50mb
+```
+
+Réponse: 
+
+```
+
+200 Success
+​
+​
+# Header
+Content-Type: application/json
+​
+# Body
+{
+  "id": "507f199710c19729de860ea",            --> Identifiant du fichier
+  "revisionId": "507f191e810c19729de860ea",   --> Identifiant de révision
+  "type": "bal",
+  "size": 2133,
+  "hash": "51ca0bce566423b6c5a321e911438c57195adf747d066e0dd4b212d43c0f4c6e",
+  "createdAt": "2020-01-01T00:00:00Z"
 }
 ```
