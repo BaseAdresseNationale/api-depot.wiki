@@ -23,20 +23,21 @@ Il est demandé de renseigner les champs nomComplet et organisation au maximum d
 Le champ extras peut être utilisé pour stocker des identifiants internes au client, ou des données additionnelles actuellement non supportées par l'API mais jugées utiles par l'éditeur. Attention ces champs sont publics.
 
 Requète :
+```
+POST  /communes/27115/revisions
 
-`POST  /communes/27115/revisions`
+# Header
+Authorization: Token xxxxxxxxxxxxxxxxx
+Content-Type: application/json
 
-`# Header`
-`Authorization: Token xxxxxxxxxxxxxxxxx`
-`Content-Type: application/json`
-
-`# Body`
-`{`
-  `"context": {`
-    `"nomComplet": "John Doe", // Optionnel`
-    `"organisation": "Mairie de Breux-sur-Avre", // Optionnel`
-    `"extras": {`
-      `"internal_id": "9990"`
-    `} // Optionnel`
-  `}`
-`}`
+# Body
+{
+  "context": {
+    "nomComplet": "John Doe", // Optionnel
+    "organisation": "Mairie de Breux-sur-Avre", // Optionnel
+    "extras": {
+      "internal_id": "9990"
+    } // Optionnel
+  }
+}
+```
