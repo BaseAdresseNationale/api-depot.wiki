@@ -1,4 +1,4 @@
-# Comment Publier une BAL
+# Comment publier une BAL
 
 La mise à jour des adresses d'une commune est réalisée par le dépôt d'une nouvelle BAL qui écrase l'ancienne. Dans l'API, cette opération est appelée revision.
 Chaque commune dispose de 0 ou plusieurs revisions qui ont été publiées par différents clients habilités sur son territoire.
