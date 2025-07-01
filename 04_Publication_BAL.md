@@ -17,27 +17,32 @@ Le jeton doit être passé à l'API via l'en-tête HTTP `Authorization`.
 >`Authorization: Bearer f66gdjfehfv66DBD`
 
 
-# Étape 1 : création d'une revision
-Lors de la création d'une revision, le contexte utilisateur doit être renseigné. Il est composé de 3 champs optionnels (nom de la personne nomComplet qui effectue le dépôt, nom de l'organisation organisation, champs libre clé/valeur extras).
-Il est demandé de renseigner les champs nomComplet et organisation au maximum des possibilités du client de l'API, en fonction de sa stratégie d'authentification.
-Le champ extras peut être utilisé pour stocker des identifiants internes au client, ou des données additionnelles actuellement non supportées par l'API mais jugées utiles par l'éditeur. Attention ces champs sont publics.
+# Étape 1 : création de la revision avec contexte d'authentification
+Lors de la création d'une revision, vous aurez besoin : 
+- du token (jeton) 
+- du codeCommune 
+- le contexte utilisateur doit être renseigné. Il est composé de 3 champs optionnels (mais fortement recommandés) : 
+  - Nom de la personne nomComplet qui effectue le dépôt.
+  - Nom de l'organisation organisation
+  - Champs libre clé/valeur extras : peut-être utilisé pour stocker des identifiants internes au client, des données additionnelles   - actuellement non supportées par l'API, mais jugées utiles par l'éditeur. Attention ces champs sont publiques.
 
 Requète :
 ```
-POST  /communes/27115/revisions
 
+POST  /communes/27115/revisions                  --> Obligatoire
+​
 # Header
-Authorization: Token xxxxxxxxxxxxxxxxx
+Authorization: Token xxxxxxxxxxxxxxxxx           --> Obligatoire
 Content-Type: application/json
-
+​
 # Body
 {
   "context": {
-    "nomComplet": "John Doe", // Optionnel
-    "organisation": "Mairie de Breux-sur-Avre", // Optionnel
+    "nomComplet": "Alice Bob",          --> Optionnel mais recommandé
+    "organisation": "Mairie de Breux-sur-Avre",  --> Optionnel mais recommandé
     "extras": {
       "internal_id": "9990"
-    } // Optionnel
+    }                                            --> Optionnel
   }
 }
 ```
