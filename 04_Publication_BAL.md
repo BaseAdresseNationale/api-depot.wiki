@@ -164,3 +164,52 @@ Content-Type: application/json
 ```
 
 Si le fichier soumis n'est pas valide, la valeur `isReady` reste à false et `validation.valid` est `false`.
+
+# Étape 4 : publication de la revision
+
+- Pour la publication vous aurez besoin du `token`, de la `revisionId`
+- Lorsque  `isReady :true` la `revision` peut être publiée.
+
+Requète:
+```
+POST  /revisions/507f191e810c19729de860ea/publish   --> Obligatoire
+
+# Header
+Authorization: Token xxxxxxxxxxxxxxxxx              --> Obligatoire
+```
+
+Réponse : 
+```
+200 Success
+
+# Header
+Content-Type: application/json
+
+# Body
+{
+  "id": "507f191e810c19729de860ea"
+  "codeCommune": "27115",
+  "context": {
+    "nomComplet": "Alice Bob"
+    "organisation": "Mairie de Breux-sur-Avre",
+    "extras": {
+      "internal_id": "9990"
+    }
+  },
+  "validation": {
+    "valid": true,
+    "errors": []
+  },
+  "client": {
+    "name": "Éditeur d’adresses",
+    "email": "support@editeur-adresses.fr"
+  },
+  "status": "published",
+  "isCurrent": true,     
+  "createdAt": "2020-01-01T00:00:00Z",
+  "updatedAt": "2020-01-01T00:00:00Z",
+  "publishedAt": "2020-01-01T01:00:00Z"
+}
+```
+
+Si `isCurrent : true`  alors la BAL est en production ! 
