@@ -26,7 +26,7 @@ Lors de la création d'une `revision`, vous aurez besoin :
   - Nom de l'organisation `organisation`
   - Champs libre clé/valeur `extras` : peut-être utilisé pour stocker des identifiants internes au client, des données additionnelles   - actuellement non supportées par l'API, mais jugées utiles par l'éditeur. Attention ces champs sont publiques.
 
-Requète :
+Requète:
 ```
 
 POST  /communes/27115/revisions                  --> Obligatoire
@@ -47,7 +47,7 @@ Content-Type: application/json
 }
 ```
 
-Réponse :
+Réponse:
 
 ```
 # Header
@@ -85,7 +85,6 @@ Content-Type: application/json
 Requète:
 
 ```
-
 PUT /revisions/507f191e810c19729de860ea/files/bal --> Obligatoire
 ​
 # Header
@@ -99,11 +98,8 @@ Content-MD5: 1234567890abcdedf1234567890abcdedf   --> Optionnel mais recommandé
 ```
 
 Réponse: 
-
 ```
-
 200 Success
-​
 ​
 # Header
 Content-Type: application/json
@@ -118,3 +114,53 @@ Content-Type: application/json
   "createdAt": "2020-01-01T00:00:00Z"
 }
 ```
+
+# Étape 3 : validation
+
+Pour la validation, vous aurez besoin du `token`, de la `revisionId`
+Vous pouvez vérifier vos BAL directement avec le [validateur BAL en ligne](https://adresse.data.gouv.fr/outils/validateur-bal) ou via le [validateur BAL api](https://plateforme-bal.adresse.data.gouv.fr/validateur-api/api)
+
+Requète:
+```
+POST  /revisions/507f191e810c19729de860ea/compute       --> Obligatoire
+
+# Header
+Authorization: Token xxxxxxxxxxxxxxxxx                  --> Obligatoire
+```
+
+Réponse : 
+
+```
+200 Success
+
+# Header
+Content-Type: application/json
+
+# Body
+{
+  "id": "507f191e810c19729de860ea"
+  "codeCommune": "27115",
+  "context": {
+    "nomComplet": "Alice Bob"
+    "organisation": "Mairie de Breux-sur-Avre",
+    "extras": {
+      "internal_id": "9990"
+    }
+  },
+  "validation": {
+    "valid": true,
+    "errors": []
+  },
+  "client": {
+    "name": "Éditeur d’adresses",
+    "email": "support@editeur-adresses.fr"
+  },
+  "status": "pending",
+  "isReady": true,
+  "createdAt": "2020-01-01T00:00:00Z",
+  "updatedAt": "2020-01-01T00:00:00Z",
+  "publishedAt": null
+}
+```
+
+Si le fichier soumis n'est pas valide, la valeur `isReady` reste à false et `validation.valid` est `false`.
