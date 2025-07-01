@@ -216,4 +216,64 @@ Content-Type: application/json
 
 Si `isCurrent : true`  alors la BAL est en production ! 
 
-# Vérifier que la BAL est publiée
+# Tester que la BAL est publiée
+
+Deux route pour vérifier que votre publication a bien été prise en compte
+Vous n'avez pas besoin de `token` pour cette partie
+
+## Vérifier la Révision
+
+- Pour récupérer la révision courant vous aurez besoin du `codeCommune` 
+
+Requète:
+```
+GET  /communes/27115/current-revision   --> Obligatoire
+```
+
+Réponse:
+```
+200 Success
+
+# Header
+Content-Type: application/json
+
+# Body
+{
+  "id": "507f191e810c19729de860ea"
+  "codeCommune": "27115",
+  "context": {
+    "nomComplet": "Alice Bob"
+    "organisation": "Mairie de Breux-sur-Avre",
+    "extras": {
+      "internal_id": "9990"
+    }
+  },
+  "validation": {
+    "valid": true,
+    "errors": []
+  },
+  "client": {
+    "name": "Éditeur d’adresses",
+    "email": "support@editeur-adresses.fr"
+  },
+  "status": "published",
+  "isCurrent": true,     
+  "createdAt": "2020-01-01T00:00:00Z",
+  "updatedAt": "2020-01-01T00:00:00Z",
+  "publishedAt": "2020-01-01T01:00:00Z"
+}
+```
+
+Vérifier que les informations retourné (`id`, `publishedAt` et `codeCommune`) sont bien les mêmes que vous avez obtenu en réponse a la publication `/revisions/{id}/publish`
+
+## Vérifier le fichier BAL
+
+- Pour récupérer le fichier de la révision courant vous aurez besoin du `codeCommune` 
+
+Requète:
+```
+GET  /communes/27115/current-revision/files/bal/download   --> Obligatoire
+```
+
+Cela devrait vous renvoyé exactement le même fichier que vous avez uploadé dans l'étape 2 de la publication
+
