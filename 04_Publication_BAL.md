@@ -1,3 +1,5 @@
+# Comment Publier une BAL
+
 La mise à jour des adresses d'une commune est réalisée par le dépôt d'une nouvelle BAL qui écrase l'ancienne. Dans l'API, cette opération est appelée revision.
 Chaque commune dispose de 0 ou plusieurs revisions qui ont été publiées par différents clients habilités sur son territoire.
 La création d'une revision suit le processus suivant :
@@ -8,7 +10,7 @@ La création d'une revision suit le processus suivant :
 
 4 requêtes HTTP successives sont nécessaires pour réaliser le processus en entier.
 
-# Authentification
+## Authentification
 Puisque l'authentification de l'utilisateur est déléguée au client de l'API, il est de la responsabilité du client de l'API de fournir un contexte lors de la publication d'une BAL.
 Chaque client de l'API dispose d'un token permanent, qui pourra être renouvelé à la demande. Il doit être conservé de façon sécurisée.
 
@@ -17,7 +19,7 @@ Le jeton doit être passé à l'API via l'en-tête HTTP `Authorization`.
 >`Authorization: Bearer f66gdjfehfv66DBD`
 
 
-# Étape 1 : création de la `revision` avec contexte d'authentification
+## Étape 1 : création de la `revision` avec contexte d'authentification
 Lors de la création d'une `revision`, vous aurez besoin : 
 - du `token` (jeton) 
 - du `codeCommune` 
@@ -77,7 +79,7 @@ Content-Type: application/json
 }
 ```
 
-# Étape 2 : téléversement du fichier au format BAL 1.3 ou 1.4
+## Étape 2 : téléversement du fichier au format BAL 1.3 ou 1.4
 
 - Pour le téléversement, vous aurez besoin : du `token`, de la `revisionId` et du fichier BAL.
 - En option : le `Content-Length` du fichier et sa signature `MD5`
@@ -115,7 +117,7 @@ Content-Type: application/json
 }
 ```
 
-# Étape 3 : validation
+## Étape 3 : validation
 
 Pour la validation, vous aurez besoin du `token`, de la `revisionId`
 Vous pouvez vérifier vos BAL directement avec le [validateur BAL en ligne](https://adresse.data.gouv.fr/outils/validateur-bal) ou via le [validateur BAL api](https://plateforme-bal.adresse.data.gouv.fr/validateur-api/api)
@@ -165,7 +167,7 @@ Content-Type: application/json
 
 Si le fichier soumis n'est pas valide, la valeur `isReady` reste à false et `validation.valid` est `false`.
 
-# Étape 4 : publication de la revision
+## Étape 4 : publication de la revision
 
 - Pour la publication vous aurez besoin du `token`, de la `revisionId`
 - Lorsque  `isReady :true` la `revision` peut être publiée.
@@ -213,3 +215,5 @@ Content-Type: application/json
 ```
 
 Si `isCurrent : true`  alors la BAL est en production ! 
+
+# Vérifier que la BAL est publiée
