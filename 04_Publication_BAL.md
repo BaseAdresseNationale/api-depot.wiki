@@ -1,0 +1,42 @@
+La mise à jour des adresses d'une commune est réalisée par le dépôt d'une nouvelle BAL qui écrase l'ancienne. Dans l'API, cette opération est appelée revision.
+Chaque commune dispose de 0 ou plusieurs revisions qui ont été publiées par différents clients habilités sur son territoire.
+La création d'une revision suit le processus suivant :
+- Étape 1 : création de la revision avec contexte d'authentification
+- Étape 2 : téléversement du fichier au format BAL 1.3 ou 1.4
+- Étape 3 : validation
+- Étape 4 : soumission finale de la revision et prise en compte effective de la BAL
+
+4 requêtes HTTP successives sont nécessaires pour réaliser le processus en entier.
+
+# Authentification
+Puisque l'authentification de l'utilisateur est déléguée au client de l'API, il est de la responsabilité du client de l'API de fournir un contexte lors de la publication d'une BAL.
+Chaque client de l'API dispose d'un token permanent, qui pourra être renouvelé à la demande. Il doit être conservé de façon sécurisée.
+
+Le jeton doit être passé à l'API via l'en-tête HTTP `Authorization`.
+>Exemple : 
+>`Authorization: Bearer f66gdjfehfv66DBD`
+
+
+# Étape 1 : création d'une revision
+Lors de la création d'une revision, le contexte utilisateur doit être renseigné. Il est composé de 3 champs optionnels (nom de la personne nomComplet qui effectue le dépôt, nom de l'organisation organisation, champs libre clé/valeur extras).
+Il est demandé de renseigner les champs nomComplet et organisation au maximum des possibilités du client de l'API, en fonction de sa stratégie d'authentification.
+Le champ extras peut être utilisé pour stocker des identifiants internes au client, ou des données additionnelles actuellement non supportées par l'API mais jugées utiles par l'éditeur. Attention ces champs sont publics.
+
+Requète :
+
+`POST  /communes/27115/revisions`
+
+`# Header`
+`Authorization: Token xxxxxxxxxxxxxxxxx`
+`Content-Type: application/json`
+
+`# Body`
+`{`
+  `"context": {`
+    `"nomComplet": "John Doe", // Optionnel`
+    `"organisation": "Mairie de Breux-sur-Avre", // Optionnel`
+    `"extras": {`
+      `"internal_id": "9990"`
+    `} // Optionnel`
+  `}`
+`}`
